@@ -20,6 +20,7 @@ import { registerFeedingTools } from "./tools/feeding";
 import { registerDiaperTools } from "./tools/diaper";
 import { registerGrowthTools } from "./tools/growth";
 import { registerRecordTools } from "./tools/records";
+import { registerActivityTools } from "./tools/activity";
 
 export interface Env {
   HUCKLEBERRY_EMAIL: string;
@@ -85,6 +86,7 @@ function buildServer(env: Env): McpServer {
   registerDiaperTools(server, hb);
   registerGrowthTools(server, hb);
   registerRecordTools(server, hb);
+  registerActivityTools(server, hb);
 
   return server;
 }
