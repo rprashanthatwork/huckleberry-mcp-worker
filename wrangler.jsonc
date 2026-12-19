@@ -1,15 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "huckleberry-mcp",
+  "name": "huckleberry-mcp-worker",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-17",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "HUCKLEBERRY_EMAIL": "rprashanthatwork@outlook.com",
+    "HUCKLEBERRY_TIMEZONE": "Europe/Luxembourg"
   }
   // Secrets are never stored here. Set them with:
-  //   npx wrangler secret put HUCKLEBERRY_EMAIL
   //   npx wrangler secret put HUCKLEBERRY_PASSWORD
   //   npx wrangler secret put MCP_AUTH_TOKEN
-  // and, optionally, HUCKLEBERRY_TIMEZONE.
+  // Plain vars above MUST stay declared here: GitHub-triggered deploys
+  // wipe dashboard-only plain variables (learned 2026-12-19).
 }
